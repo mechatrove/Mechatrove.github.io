@@ -1,0 +1,30 @@
+---
+import Pill from './Pill.astro';
+import { accentStyle } from '../../lib/accent';
+import { withBase } from '../../lib/url';
+import { CODE_REPO_URL, SHOW_CODE_LINKS } from '../../config';
+import type { Group } from '../../lib/types';
+
+interface Props {
+  title: string;
+  blurb: string;
+  /** Tracks shown as chips that link to their pages on the hub. */
+  groups?: Group[];
+  heading?: 'h2' | 'h3';
+}
+const { title, blurb, groups = [], heading = 'h2' } = Astro.props;
+const Heading = heading;
+---
+<article class="coming-soon" data-coming-soon>
+  <div><Pill label="Coming soon" /></div>
+  <Heading>{title}</Heading>
+  <p class="desc">{blurb}</p>
+  {groups.length > 0 && (
+    <div class="chips" aria-label="Planned tracks">
+      {groups.map((g) => (
+        <a class="chip accent" style={accentStyle(g)} href={withBase(g.id + '/')}><span class="dot"></span>{g.title}</a>
+      ))}
+    </div>
+  )}
+  {SHOW_CODE_LINKS && <div class="cta" style="margin-top:0"><a class="btn" href={CODE_REPO_URL}>Follow the code on GitHub</a></div>}
+</article>

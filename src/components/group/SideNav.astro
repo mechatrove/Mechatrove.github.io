@@ -1,0 +1,9 @@
+---
+import type { GroupWithSites } from '../../lib/types';
+interface Props { group: GroupWithSites }
+const { group } = Astro.props;
+---
+<nav class="side" aria-label="Courses in this track">
+  <span class="eyebrow">Courses</span>
+  {group.sites.flatMap((s) => s.courses.map((c, i) => <a href={`#${s.repo}-${i}`}>{c.title}</a>))}
+</nav>

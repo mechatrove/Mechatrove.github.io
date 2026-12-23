@@ -1,0 +1,14 @@
+---
+import CourseList from './CourseList.astro';
+import Pill from './Pill.astro';
+import { accentStyle } from '../../lib/accent';
+import type { GroupWithSites, Site } from '../../lib/types';
+interface Props { group: GroupWithSites; site: Site }
+const { group, site } = Astro.props;
+---
+<article class="tcard accent" style={accentStyle(group)}>
+  <h3><span class="dot"></span>{site.title} <Pill label={site.status} /></h3>
+  <p class="desc">{site.description}</p>
+  <CourseList courses={site.courses} />
+  <a class="go" href={site.url}>Open {site.title} site &rarr;</a>
+</article>

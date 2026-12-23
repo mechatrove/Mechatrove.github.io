@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+html { scroll-padding-top: 72px; }
+body { margin: 0; background: var(--mt-bg); color: var(--mt-text); font: 400 16px/1.6 var(--font-body); }
+h1, h2, h3, h4 { font-family: var(--font-display); color: var(--mt-heading); line-height: 1.12; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--mt-link); text-underline-offset: 3px; }
+a:hover { color: var(--mt-highlight); }
+::selection { background: var(--mt-logo-gold); color: var(--mt-blue-primary); }
+:focus-visible { outline: 2px solid var(--mt-accent); outline-offset: 2px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left)); }
+.eyebrow { font: 500 var(--mt-size-meta)/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mt-muted); }
+.muted { color: var(--mt-muted); }
+
+/* Per-group accent: set --t and --t-text inline on a wrapper with .accent */
+.accent { --t: var(--mt-accent); --t-text: var(--mt-accent-text); }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--t, var(--mt-accent)); flex: none; }

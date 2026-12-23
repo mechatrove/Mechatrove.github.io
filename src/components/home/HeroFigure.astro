@@ -1,0 +1,19 @@
+---
+const xs = [0, 50, 100, 150, 200, 250, 300, 350, 400];
+const ys = [0, 50, 100, 150, 200, 250, 300];
+---
+<figure class="figure">
+  <svg viewBox="0 0 400 300" role="img" aria-label="A placeholder drawing of jointed lines on a grid">
+    <g>
+      {xs.map((x) => <line class="fig-grid" x1={x} y1="0" x2={x} y2="300" />)}
+      {ys.map((y) => <line class="fig-grid" x1="0" y1={y} x2="400" y2={y} />)}
+    </g>
+    <circle class="fig-ws" cx="110" cy="240" r="190" />
+    <line class="fig-link" x1="110" y1="240" x2="210" y2="120" />
+    <line class="fig-link" x1="210" y1="120" x2="330" y2="90" />
+    <circle class="fig-joint" cx="110" cy="240" r="11" />
+    <circle class="fig-joint" cx="210" cy="120" r="11" />
+    <circle class="fig-tip" cx="330" cy="90" r="9" />
+  </svg>
+  <figcaption>Placeholder figure</figcaption>
+</figure>

@@ -1,0 +1,17 @@
+---
+import Pill from '../cards/Pill.astro';
+import type { Course, Site } from '../../lib/types';
+interface Props { site: Site; course: Course; index: number }
+const { site, course, index } = Astro.props;
+---
+<article class="course" id={`${site.repo}-${index}`}>
+  <header>
+    <h2>{course.title}</h2>
+    <div class="meta">
+      <Pill label={course.level} />
+      <Pill label={`${course.lessonCount} ${course.lessonCount === 1 ? 'lesson' : 'lessons'}`} />
+      <Pill label={course.status} />
+    </div>
+  </header>
+  <p class="muted">Placeholder course. Open the <a href={site.url}>{site.title} site</a> for the outline.</p>
+</article>

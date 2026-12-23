@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import GroupHeader from '../components/group/GroupHeader.astro';
+import SideNav from '../components/group/SideNav.astro';
+import CourseArticle from '../components/group/CourseArticle.astro';
+import ComingSoon from '../components/cards/ComingSoon.astro';
+import { accentStyle } from '../lib/accent';
+import { hasLiveContent } from '../lib/groups';
+import { getGroups } from '../lib/sites';
+
+export async function getStaticPaths() {
+  const groups = await getGroups();
+  return groups.map((group) => ({ params: { group: group.id }, props: { group } }));
+}
+
+const { group } = Astro.props;
+const live = hasLiveContent(group);
+---
+<Base title={group.title} description={group.blurb} activeGroup={group.id}>
+  <div class="accent" style={accentStyle(group)}>
+    <GroupHeader group={group} showLinks={live} />
+    {live ? (
+      <div class="wrap twrap">
+        <SideNav group={group} />
+        <div>
+          {group.sites.flatMap((s) => s.courses.map((c, i) => <CourseArticle site={s} course={c} index={i} />))}
+        </div>
+      </div>
+    ) : (
+      <div class="wrap" style="padding-block:32px">
+        <ComingSoon title={`${group.title} is coming soon`} blurb="Courses for this track are being planned. Check back soon." />
+      </div>
+    )}
+  </div>
+</Base>

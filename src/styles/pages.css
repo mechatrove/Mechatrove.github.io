@@ -1,0 +1,32 @@
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 32px; align-items: center; padding-block: 56px; }
+.hero h1 { font-size: var(--mt-size-hero); font-weight: 800; margin: 14px 0 16px; }
+.hero h1 span { color: var(--mt-heading); }
+.hero .lead { font-size: 18px; color: var(--mt-text); max-width: 52ch; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 22px; font: 400 var(--mt-size-meta) var(--font-mono); color: var(--mt-muted); }
+
+.band { padding-block: 40px; }
+.band + .band { border-top: 1px solid var(--mt-border); }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 20px; }
+.sec-head h2 { font-size: 28px; display: flex; align-items: center; gap: 10px; }
+.sec-head h2 a { color: inherit; text-decoration: none; }
+.sec-head h2 .dot { width: 12px; height: 12px; }
+
+.thead { padding-block: 40px 28px; border-bottom: 1px solid var(--mt-border); }
+.crumbs { font: 400 var(--mt-size-meta) var(--font-mono); color: var(--mt-muted); display: flex; gap: 8px; margin-bottom: 14px; }
+.crumbs a { color: var(--mt-link); }
+.crumbs a:hover { color: var(--mt-highlight); }
+.thead h1 { font-size: var(--mt-size-page-title); display: flex; align-items: center; gap: 14px; }
+.thead h1 .dot { width: 12px; height: 12px; }
+.thead p { max-width: 62ch; margin-top: 12px; color: var(--mt-text); font-size: 17px; }
+.urlchip { display: inline-block; margin-top: 14px; margin-right: 8px; font: 500 12px var(--font-mono); border: 1px solid var(--mt-border-strong); border-radius: 999px; padding: 5px 10px; color: var(--t-text); text-decoration: none; }
+.twrap { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; padding-block: 32px; }
+.notfound { padding-block: 96px; text-align: center; }
+.notfound h1 { font-size: var(--mt-size-page-title); margin-bottom: 12px; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding-block: 36px; }
+  .twrap { grid-template-columns: 1fr; }
+  .side { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; }
+  .cards { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/url';
+---
+<Base title="Page not found">
+  <div class="wrap notfound">
+    <h1>Page not found</h1>
+    <p class="muted">That page does not exist on Mechatrove Labs.</p>
+    <div class="cta" style="justify-content:center"><a class="btn primary" href={withBase()}>Back to the hub</a></div>
+  </div>
+</Base>

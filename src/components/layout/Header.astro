@@ -1,0 +1,23 @@
+---
+import { getGroups } from '../../lib/sites';
+import { accentStyle } from '../../lib/accent';
+import { withBase } from '../../lib/url';
+
+const { activeGroup } = Astro.props;
+const groups = await getGroups();
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href={withBase()}>
+      <img class="brand-logo" src={withBase('logo.svg')} width="48" height="48" alt="" />
+      Mechatrove Labs
+    </a>
+    <nav class="nav-links" aria-label="Tracks">
+      {groups.map((g) => (
+        <a class="accent" style={accentStyle(g)} href={withBase(g.id + '/')} aria-current={activeGroup === g.id ? 'page' : undefined}>
+          {g.title}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

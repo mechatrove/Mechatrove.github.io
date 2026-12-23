@@ -1,0 +1,17 @@
+---
+import Pill from './Pill.astro';
+import type { Course } from '../../lib/types';
+interface Props { courses: Course[] }
+const { courses } = Astro.props;
+const lessons = (n: number) => `${n} ${n === 1 ? 'lesson' : 'lessons'}`;
+---
+{courses.length > 0 && (
+  <ul class="clist">
+    {courses.map((c) => (
+      <li>
+        <span>{c.title}</span>
+        <span class="pills"><Pill label={c.level} /><Pill label={lessons(c.lessonCount)} /></span>
+      </li>
+    ))}
+  </ul>
+)}

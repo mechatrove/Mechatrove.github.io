@@ -1,0 +1,18 @@
+---
+import HeroFigure from './HeroFigure.astro';
+import { CODE_REPO_URL, SHOW_CODE_LINKS } from '../../config';
+interface Props { tracks: number }
+const { tracks } = Astro.props;
+---
+<div class="wrap hero">
+  <div>
+    <h1><span>Mechatrove Labs</span></h1>
+    <p class="lead">Robotics courses are being planned. All content is placeholder while the site is being built.</p>
+    <div class="cta">
+      <a class="btn primary" href="#tracks">See what is coming</a>
+      {SHOW_CODE_LINKS && <a class="btn" href={CODE_REPO_URL}>Code on GitHub</a>}
+    </div>
+    <div class="facts"><span>{tracks} {tracks === 1 ? 'track' : 'tracks'} planned</span></div>
+  </div>
+  <HeroFigure />
+</div>

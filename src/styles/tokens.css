@@ -1,0 +1,80 @@
+/* Palette from Color Pallet.pptx (slide 2). Names are shared with each track site's assets/scss/_palette.scss. */
+:root {
+  --mt-orange-deep: #D86A14;
+  --mt-orange-primary: #F27E15;
+  --mt-orange-secondary: #C76410;
+  --mt-orange-broadcast: #F58A1F;
+  --mt-orange-dark: #9E4F0D;
+  --mt-orange-glow: #FF9F3F;
+  --mt-yellow-broadcast: #F2B705;
+  --mt-yellow-readable: #E6B84A;
+  --mt-yellow-engineering: #D9A93D;
+  --mt-yellow-signal: #FFCF61;
+  --mt-blue-primary: #08172B;
+  --mt-blue-secondary: #183A63;
+  --mt-blue-panel: #0D2144;
+  --mt-blue-grid: #2F5C8F;
+  --mt-blue-light: #5E86B8;
+  --mt-gray-white: #FFFFFF;
+  --mt-gray-panel: #F4F5F7;
+  --mt-gray-text: #D6D8DC;
+  --mt-gray-ui: #B6BAC1;
+  --mt-gray-deep: #808792;
+  --mt-gray-ink: #4A4A4A;
+  --mt-orange-burnished: #B45312;
+  --mt-charcole-ink: #25282C;
+  --mt-orange-porcelain: #F8F3EC;
+
+  /* Blues darker than --mt-blue-primary (#08172B), lightest to darkest */
+  --mt-blue-deep: #071326;
+  --mt-blue-abyss: #050F1E;
+  --mt-blue-midnight: #040B17;
+  --mt-blue-ink: #02070F;
+
+  /* Blacks darker than --mt-blue-primary, softest to pure */
+  --mt-black-carbon: #0E1014;
+  --mt-black-onyx: #0A0B0E;
+  --mt-black-jet: #050607;
+  --mt-black-pure: #000000;
+
+  /* The two colours of the Code Core logo */
+  --mt-logo-orange: #D86A14;
+  --mt-logo-gold: #F7BC45;
+  --mt-ice: #F1F4F7;
+  --mt-graphite: #182330;
+
+  /* Type scale: brand : nav = 1.5, page title : brand = 1.5 */
+  --mt-size-meta: 13px;
+  --mt-size-nav: 16px;
+  --mt-size-brand: 24px;
+  --mt-size-section: 24px;
+  --mt-size-page-title: clamp(30px, 3.4vw, 36px);
+  --mt-size-hero: clamp(32px, 5vw, 56px);
+
+  /* Semantic tokens: light theme */
+  --mt-bg: var(--mt-gray-white);
+  --mt-panel: var(--mt-gray-white);
+  --mt-border: var(--mt-gray-text);
+  --mt-border-strong: var(--mt-gray-ui);
+  --mt-heading: var(--mt-graphite);
+  --mt-text: var(--mt-graphite);
+  --mt-muted: #5F646C; /* secondary text that is not clickable */
+  --mt-link: var(--mt-blue-grid);
+  --mt-brand: var(--mt-orange-deep); /* only on the navy header: too light for small text on white */
+  --mt-header-bg: var(--mt-blue-midnight);
+  --mt-header-text: var(--mt-gray-text);
+  --mt-header-strong: var(--mt-gray-white);
+  --mt-highlight: var(--mt-orange-dark);
+  --mt-accent: var(--mt-logo-orange);
+  --mt-accent-text: var(--mt-orange-dark);
+  --mt-on-accent: var(--mt-blue-primary);
+
+  /* Header name only. For another font, name it here and add it to the font link in layouts/Base.astro */
+  --font-brand: var(--font-display);
+  --mt-weight-brand: 700;
+  --font-display: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --radius: 10px;
+  color-scheme: light;
+}

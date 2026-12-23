@@ -1,0 +1,9 @@
+node_modules/
+/dist/
+.astro/
+coverage/
+/.preview/
+/.preview.log
+
+# Private-only; see CLAUDE.md
+/.local/

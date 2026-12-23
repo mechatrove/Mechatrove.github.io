@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import GroupSection from '../components/home/GroupSection.astro';
+import ComingSoon from '../components/cards/ComingSoon.astro';
+import { liveGroups } from '../lib/groups';
+import { getGroups } from '../lib/sites';
+
+const groups = await getGroups();
+const live = liveGroups(groups);
+---
+<Base>
+  <Hero tracks={groups.length} />
+  <div id="tracks">
+    {live.length > 0
+      ? live.map((g) => <GroupSection group={g} />)
+      : (
+        <section class="band">
+          <div class="wrap">
+            <ComingSoon
+              title="Courses are on the way"
+              blurb="The first course is being planned. Check back soon."
+              groups={groups}
+            />
+          </div>
+        </section>
+      )}
+  </div>
+</Base>

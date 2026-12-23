@@ -1,0 +1,19 @@
+---
+import TrackCard from '../cards/TrackCard.astro';
+import { accentStyle } from '../../lib/accent';
+import { withBase } from '../../lib/url';
+import type { GroupWithSites } from '../../lib/types';
+interface Props { group: GroupWithSites }
+const { group } = Astro.props;
+---
+<section class="band accent" style={accentStyle(group)} id={group.id}>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="dot"></span><a href={withBase(group.id + '/')}>{group.title}</a></h2>
+      <span class="muted">{group.blurb}</span>
+    </div>
+    <div class="cards">
+      {group.sites.map((s) => <TrackCard group={group} site={s} />)}
+    </div>
+  </div>
+</section>

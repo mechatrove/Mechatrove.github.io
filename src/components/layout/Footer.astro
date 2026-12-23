@@ -1,0 +1,24 @@
+---
+import { getGroups } from '../../lib/sites';
+import { withBase } from '../../lib/url';
+import { CODE_REPO_URL, SHOW_CODE_LINKS } from '../../config';
+const groups = await getGroups();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <b>© Mechatrove Labs</b>
+      <span class="muted">Robotics, explained with running code.</span>
+    </div>
+    <div>
+      <b>Learn</b>
+      {groups.map((g) => <div><a href={withBase(g.id + '/')}>{g.title}</a></div>)}
+    </div>
+    {SHOW_CODE_LINKS && (
+      <div>
+        <b>Build</b>
+        <div><a href={CODE_REPO_URL}>mechatrove-labs on GitHub</a></div>
+      </div>
+    )}
+  </div>
+</footer>

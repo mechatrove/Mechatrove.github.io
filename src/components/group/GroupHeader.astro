@@ -1,0 +1,14 @@
+---
+import { withBase } from '../../lib/url';
+import type { GroupWithSites } from '../../lib/types';
+interface Props { group: GroupWithSites; showLinks?: boolean }
+const { group, showLinks = true } = Astro.props;
+---
+<header class="thead">
+  <div class="wrap">
+    <div class="crumbs"><a href={withBase()}>Home</a><span>/</span><span>{group.title}</span></div>
+    <h1><span class="dot"></span>{group.title}</h1>
+    <p>{group.blurb}</p>
+    {showLinks && group.sites.map((s) => <a class="urlchip" href={s.url}>{s.url.replace(/^https?:\/\//, '')}</a>)}
+  </div>
+</header>

@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "id": "robotics",
+      "title": "Robotics",
+      "blurb": "Courses about building and programming robots.",
+      "accent": "#D86A14",
+      "accentText": "#9E4F0D"
+    }
+  ],
+  "sites": [
+    {
+      "repo": "robotics",
+      "group": "robotics",
+      "title": "Robotics",
+      "description": "Courses about building and programming robots.",
+      "status": "planned",
+      "courses": [
+        {
+          "title": "Course 1",
+          "level": "Beginner",
+          "status": "planned",
+          "lessonCount": 0
+        }
+      ]
+    }
+  ]
+}
